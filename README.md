@@ -1,3 +1,42 @@
+# Opla Lab harness — fork of Harness²
+
+**Fork of [google-research/harness2](https://github.com/google-research/harness2),
+modified by Opla Lab.** The recursive harnessing core loop is Harness²
+(Apache-2.0, see [LICENSE](LICENSE)); copyright and attribution notices are
+preserved, modified files are marked, and nothing here implies Google
+endorsement or branding.
+
+Opla Lab is the AI lab of SangTran-127. Mission: **AI solutions and
+applications** — practical agent systems, measured honestly.
+
+## What is upstream vs Opla-added
+
+| Layer | Origin |
+|---|---|
+| Recursive Propose–Probe–Compose harnessing loop, editor/composer, improvement harness | Upstream Harness² |
+| JobBench / LAB / WorkBuddy-Bench integrations, Vertex AI provider path | Upstream Harness² |
+| kode executor adapter (`eval/kode_executor.py`), stopping rules, cost accounting (`eval/loop.py`) | Opla Lab |
+| DeepSeek / local-model (vLLM, Qwen) executor support, hard turn caps, prefix-cache-friendly prompts | Opla Lab |
+| kode + memory-zone eval tasks, 41 verified fail→pass (`eval/tasks`, `eval/heldout`) — **primary** signal | Opla Lab |
+| Terminal-Bench adapter (`eval/terminal_bench/`) — **secondary** benchmark | Opla Lab |
+
+## Benchmarks in this fork
+
+- **Primary:** kode/memory-zone eval tasks from real fix commits and
+  injected bugs, graded by real tests. This is what the optimization loop
+  runs against. See [eval/README.md](eval/README.md).
+- **Secondary:** Terminal-Bench via Harbor, for external comparability
+  only. See [eval/terminal_bench/README.md](eval/terminal_bench/README.md).
+
+## Attribution
+
+Harness² is by Google Research, Apache License 2.0. This fork keeps the
+license, copyright/attribution notices, and NOTICE content intact; Opla Lab
+additions live under `eval/` and are marked as such in each file. Upstream
+documentation follows below, unmodified except for this header.
+
+---
+
 <h3 align="center">
   <img src="assets/Harness2-wordmark.png" alt="Harness²" width="360"><br>
   Recursive Agent Harnessing for an Open World

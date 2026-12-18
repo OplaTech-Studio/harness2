@@ -1,0 +1,14 @@
+{
+  "slug": "mz-code-sync-creates-project",
+  "source_commit": "ac3a49810926aeb2e70bc56802dac385d3b3499f",
+  "parent_commit": "d051095a4e2e6158031c8e2145c4cbe3446ce7ef",
+  "package": "backend/app/services/code_index.py (app.test_code)",
+  "test": "cd backend && exec \"$HOME/workspace/harness-eval/.mz-venv/bin/python\" -m app.test_code",
+  "difficulty": "easy",
+  "title": "Code-only repositories never appear in the dashboard project list",
+  "test_files_overlaid": [
+    "backend/app/test_code.py"
+  ],
+  "heldout": false,
+  "repo": "memory-zone"
+}

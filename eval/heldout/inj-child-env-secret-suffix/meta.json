@@ -1,0 +1,17 @@
+{
+  "slug": "inj-child-env-secret-suffix",
+  "source": "injected",
+  "base_commit": "b785acc738da4836f2e3ce52891459db306ffd33",
+  "package": "./internal/config/",
+  "test_pattern": "TestChildEnvStripsVariablesNamedLikeSecrets",
+  "difficulty": "hard",
+  "title": "Child processes inherit secret-looking environment variables",
+  "heldout": true,
+  "mutation": {
+    "file": "internal/config/trust.go",
+    "function": "looksLikeSecretEnv",
+    "change": "secret-name suffix check changed to a prefix check, so names ending in _TOKEN/_KEY/etc. are no longer recognised",
+    "before": "if strings.HasSuffix(upper, s) {",
+    "after": "if strings.HasPrefix(upper, s) {"
+  }
+}

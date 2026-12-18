@@ -1,0 +1,18 @@
+{
+  "slug": "mz-code-sync-embed-concurrency",
+  "source_commit": "d051095a4e2e6158031c8e2145c4cbe3446ce7ef",
+  "parent_commit": "5b7043da2b65e9b8afb917cc3685b7caddc5b471",
+  "package": "backend/app/services/code_index.py (app.test_code)",
+  "test": "cd backend && exec \"$HOME/workspace/harness-eval/.mz-venv/bin/python\" -m app.test_code",
+  "difficulty": "medium",
+  "title": "/code/sync batches time out embedding chunks one batch at a time",
+  "test_files_overlaid": [
+    "backend/app/test_code.py"
+  ],
+  "heldout": false,
+  "repo": "memory-zone",
+  "fix_slice_files": [
+    "backend/app/services/code_index.py",
+    "backend/app/config.py"
+  ]
+}

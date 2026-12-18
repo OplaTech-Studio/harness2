@@ -1,0 +1,17 @@
+{
+  "slug": "inj-pinned-cap-exact",
+  "source": "injected",
+  "base_commit": "b785acc738da4836f2e3ce52891459db306ffd33",
+  "package": "./internal/memory/",
+  "test_pattern": "TestPinnedMemoryEnforces150LineCapAndAtomicConcurrentAppends",
+  "difficulty": "easy",
+  "title": "Pinned memory rejects a file at exactly the 150-line limit",
+  "heldout": false,
+  "mutation": {
+    "file": "internal/memory/pinned.go",
+    "function": "normalizeAndValidatePinned",
+    "change": "line-cap check changed from > to >=, rejecting exactly MaxPinnedLines lines",
+    "before": "if lines > MaxPinnedLines {",
+    "after": "if lines >= MaxPinnedLines {"
+  }
+}

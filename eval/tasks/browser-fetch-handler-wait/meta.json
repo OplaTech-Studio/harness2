@@ -1,0 +1,14 @@
+{
+  "slug": "browser-fetch-handler-wait",
+  "source_commit": "5d9d1eb2e363b3719dae42c41eb0f35e4679a19b",
+  "parent_commit": "2a87a1ffcc6ce41362976b52aabff8ab5ce418d5",
+  "package": "./internal/browser/",
+  "test_pattern": "TestFetchCountAllowsAddDuringWait",
+  "difficulty": "medium",
+  "title": "Browser fetch handlers starting during a wait misuse the wait counter",
+  "test_files_overlaid": [
+    "internal/browser/pipe_test.go"
+  ],
+  "heldout": false,
+  "slice_note": "5d9d1eb whole fix; unit test only, no Chrome; compile-fail start (new fetchCount type)"
+}

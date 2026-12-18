@@ -1,0 +1,17 @@
+{
+  "slug": "inj-rrf-worst-first",
+  "source": "injected",
+  "base_commit": "b785acc738da4836f2e3ce52891459db306ffd33",
+  "package": "./internal/codeindex/",
+  "test_pattern": "TestHybridRRFSearchWorksWithAndWithoutEmbeddingsAndSanitizesFTS5",
+  "difficulty": "hard",
+  "title": "Code search returns the least relevant results first",
+  "heldout": true,
+  "mutation": {
+    "file": "internal/codeindex/search.go",
+    "function": "fuseRRF",
+    "change": "RRF result sort compares scores ascending instead of descending",
+    "before": "return cmp.Compare(b.Score, a.Score) // descending score",
+    "after": "return cmp.Compare(a.Score, b.Score) // descending score"
+  }
+}

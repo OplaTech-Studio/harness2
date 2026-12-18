@@ -1,0 +1,12 @@
+{
+  "slug": "print-json-model-text",
+  "source_commit": "d1f99f26b0eebc58afb35ed63871e32e645aaa53",
+  "parent_commit": "d2e138df29d2b9f18298f2344fa823e9f628f8eb",
+  "package": "./cmd/kode/",
+  "test_pattern": "TestStructuredPrintKeepsOrdinaryModelTextAndRedactsRealKeys",
+  "difficulty": "medium",
+  "title": "JSON print output mangles ordinary model text",
+  "test_files_overlaid": [
+    "cmd/kode/print_output_test.go"
+  ]
+}

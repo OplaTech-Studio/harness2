@@ -1,0 +1,13 @@
+{
+  "slug": "init-ask-before-replace",
+  "source_commit": "408c3dcd0e1a646c08ac7786caadad57aebe9fac",
+  "parent_commit": "0c690dc5b317a3c23cbea22c0460e5bad8e85275",
+  "package": "./internal/tools/",
+  "test_pattern": "TestAskBeforeReplacingProtectsTheFileByIdentityUntilReleased",
+  "difficulty": "medium",
+  "title": "/init can replace the root AGENTS.md without asking",
+  "test_files_overlaid": [
+    "cmd/kode/init_test.go",
+    "internal/tools/fs_edit_ask_test.go"
+  ]
+}

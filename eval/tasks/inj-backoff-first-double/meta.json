@@ -1,0 +1,17 @@
+{
+  "slug": "inj-backoff-first-double",
+  "source": "injected",
+  "base_commit": "b785acc738da4836f2e3ce52891459db306ffd33",
+  "package": "./internal/memory/remotesync/",
+  "test_pattern": "TestRetryBackoffDoublesAndCaps",
+  "difficulty": "easy",
+  "title": "Remote sync retry delay starts at twice the intended base",
+  "heldout": false,
+  "mutation": {
+    "file": "internal/memory/remotesync/sync.go",
+    "function": "retryBackoff",
+    "change": "backoff loop starts at i=0 instead of i=1, doubling the delay one extra time",
+    "before": "for i := 1; i < failures && d < maxRetryBackoff; i++ {",
+    "after": "for i := 0; i < failures && d < maxRetryBackoff; i++ {"
+  }
+}

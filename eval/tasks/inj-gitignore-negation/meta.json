@@ -1,0 +1,17 @@
+{
+  "slug": "inj-gitignore-negation",
+  "source": "injected",
+  "base_commit": "b785acc738da4836f2e3ce52891459db306ffd33",
+  "package": "./internal/codeindex/",
+  "test_pattern": "TestFileListRespectsGitignoreGuardsAndExclusions",
+  "difficulty": "medium",
+  "title": "File listing inverts .gitignore rules",
+  "heldout": false,
+  "mutation": {
+    "file": "internal/codeindex/merkle.go",
+    "function": "isIgnoredByStack",
+    "change": "gitignore match result inverted: negated rules ignore and plain rules un-ignore",
+    "before": "ignored = !r.negated",
+    "after": "ignored = r.negated"
+  }
+}

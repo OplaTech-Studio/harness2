@@ -1,0 +1,14 @@
+{
+  "slug": "remotesync-ensure-code-project",
+  "source_commit": "c973df966de75848ac2f6491fb03f551c2b48531",
+  "parent_commit": "75140a299edec5056ce007ec17fcd96d0f266168",
+  "package": "./internal/memory/remotesync/",
+  "test_pattern": "TestEnsureCodeProjectProvisionsOnceAndKeepsAnExistingProject",
+  "difficulty": "medium",
+  "title": "Code index uploads have no provisioned project row on the server",
+  "test_files_overlaid": [
+    "internal/memory/remotesync/sync_test.go"
+  ],
+  "heldout": true,
+  "slice_note": "c973df9 feat, bug-like provisioning gap; compile-fail start (new EnsureCodeProject API)"
+}

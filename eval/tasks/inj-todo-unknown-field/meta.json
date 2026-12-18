@@ -1,0 +1,17 @@
+{
+  "slug": "inj-todo-unknown-field",
+  "source": "injected",
+  "base_commit": "b785acc738da4836f2e3ce52891459db306ffd33",
+  "package": "./internal/tools/",
+  "test_pattern": "TestTodoWriteRejectsAbusePayloadsWithoutMutatingExistingList",
+  "difficulty": "easy",
+  "title": "todo_write silently accepts unknown argument fields",
+  "heldout": false,
+  "mutation": {
+    "file": "internal/tools/todo.go",
+    "function": "decodeTodoArgs",
+    "change": "removed dec.DisallowUnknownFields() so unknown JSON fields are silently accepted",
+    "before": "\tdec.DisallowUnknownFields()\n",
+    "after": ""
+  }
+}

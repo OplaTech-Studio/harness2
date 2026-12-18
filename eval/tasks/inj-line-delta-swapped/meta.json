@@ -1,0 +1,17 @@
+{
+  "slug": "inj-line-delta-swapped",
+  "source": "injected",
+  "base_commit": "b785acc738da4836f2e3ce52891459db306ffd33",
+  "package": "./internal/tools/",
+  "test_pattern": "TestFormatLineDeltaCountsOnlyChangedLines",
+  "difficulty": "easy",
+  "title": "Edit status line reports added and removed line counts swapped",
+  "heldout": false,
+  "mutation": {
+    "file": "internal/tools/fs_edit.go",
+    "function": "countLineDelta",
+    "change": "added/removed counts assigned from the wrong sides (swapped)",
+    "before": "removed, added = len(oldMid), len(newMid)",
+    "after": "removed, added = len(newMid), len(oldMid)"
+  }
+}

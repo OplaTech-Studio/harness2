@@ -1,0 +1,17 @@
+{
+  "slug": "inj-scrub-sk-token",
+  "source": "injected",
+  "base_commit": "b785acc738da4836f2e3ce52891459db306ffd33",
+  "package": "./internal/memory/",
+  "test_pattern": "TestScrubSecretsRedactsCredentialShapes",
+  "difficulty": "medium",
+  "title": "OpenAI-style sk- keys are not redacted from text sent to the memory server",
+  "heldout": false,
+  "mutation": {
+    "file": "internal/memory/scrub.go",
+    "function": "ScrubSecrets",
+    "change": "token-shape loop starts at secretTokenRes[2:], skipping the sk- key pattern at index 1",
+    "before": "for _, re := range secretTokenRes[1:] {",
+    "after": "for _, re := range secretTokenRes[2:] {"
+  }
+}

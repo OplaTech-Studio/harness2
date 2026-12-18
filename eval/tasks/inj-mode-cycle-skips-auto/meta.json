@@ -1,0 +1,17 @@
+{
+  "slug": "inj-mode-cycle-skips-auto",
+  "source": "injected",
+  "base_commit": "b785acc738da4836f2e3ce52891459db306ffd33",
+  "package": "./internal/agent/",
+  "test_pattern": "TestCycleModeVisitsAutoBetweenAcceptEditsAndPlan",
+  "difficulty": "easy",
+  "title": "Shift+Tab mode cycling skips auto mode",
+  "heldout": false,
+  "mutation": {
+    "file": "internal/agent/authorizer.go",
+    "function": "(*Authorizer).CycleMode",
+    "change": "acceptEdits case transitions to ModePlan instead of ModeAuto",
+    "before": "\tcase ModeAcceptEdits:\n\t\ta.session.mode = ModeAuto",
+    "after": "\tcase ModeAcceptEdits:\n\t\ta.session.mode = ModePlan"
+  }
+}

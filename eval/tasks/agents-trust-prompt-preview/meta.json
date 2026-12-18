@@ -1,0 +1,14 @@
+{
+  "slug": "agents-trust-prompt-preview",
+  "source_commit": "d2e138df29d2b9f18298f2344fa823e9f628f8eb",
+  "parent_commit": "fe6b22253072585cab40220418df069fe9abd92b",
+  "package": "./internal/slash/",
+  "test_pattern": "TestSlashAgentsCreateEditTrustAndPathSafety",
+  "difficulty": "medium",
+  "title": "Project sub-agents trust dialog does not show the agent prompts being trusted",
+  "test_files_overlaid": [
+    "internal/slash/agents_test.go"
+  ],
+  "heldout": false,
+  "slice_note": "slice of d2e138d: slash logic only (prompt carries bodies); UI rendering test not used; compile-fail start (new Prompts field)"
+}

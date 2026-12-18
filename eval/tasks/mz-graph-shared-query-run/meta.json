@@ -1,0 +1,14 @@
+{
+  "slug": "mz-graph-shared-query-run",
+  "source_commit": "e48f6609737c68f4deb6fe3eafdb2d33de52bb1c",
+  "parent_commit": "5b94609b87b3aaf6f4a0b23f96fe2be83b75190a",
+  "package": "backend/app/services/code_graph.py (app.test_code_graph)",
+  "test": "cd backend && exec \"$HOME/workspace/harness-eval/.mz-venv/bin/python\" -m app.test_code_graph",
+  "difficulty": "medium",
+  "title": "Concurrent identical code-graph requests each run the full query set",
+  "test_files_overlaid": [
+    "backend/app/test_code_graph.py"
+  ],
+  "heldout": false,
+  "repo": "memory-zone"
+}

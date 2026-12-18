@@ -1,0 +1,17 @@
+{
+  "slug": "inj-pathguard-git-write",
+  "source": "injected",
+  "base_commit": "b785acc738da4836f2e3ce52891459db306ffd33",
+  "package": "./internal/pathguard/",
+  "test_pattern": "TestCheckWrite",
+  "difficulty": "medium",
+  "title": "Writes inside the worktree's .git directory are not blocked",
+  "heldout": false,
+  "mutation": {
+    "file": "internal/pathguard/pathguard.go",
+    "function": "(*Guard).CheckWrite",
+    "change": "git-metadata write block additionally requires InKodeHome, so plain .git paths are allowed",
+    "before": "\tcase loc.InGitMetadata:\n\t\treturn ErrGitMetadata",
+    "after": "\tcase loc.InGitMetadata && loc.InKodeHome:\n\t\treturn ErrGitMetadata"
+  }
+}

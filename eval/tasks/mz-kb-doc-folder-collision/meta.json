@@ -1,0 +1,14 @@
+{
+  "slug": "mz-kb-doc-folder-collision",
+  "source_commit": "injected",
+  "parent_commit": "2a160e366d6e810bdd0c44e225f1e3a5abeb0a98",
+  "package": "backend/app/services/kb.py (app.test_kb)",
+  "test": "cd backend && exec \"$HOME/workspace/harness-eval/.mz-venv/bin/python\" -m app.test_kb",
+  "difficulty": "medium",
+  "title": "Uploading same-named documents from different folders collides",
+  "test_files_overlaid": [],
+  "heldout": false,
+  "repo": "memory-zone",
+  "mutation": "slugify() drops the directory part of the path and ids a document by basename only, so same-named docs in different folders collide",
+  "mutated_file": "backend/app/services/kb.py"
+}

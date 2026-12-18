@@ -1,0 +1,17 @@
+{
+  "slug": "inj-artifact-comments-redelivered",
+  "source": "injected",
+  "base_commit": "b785acc738da4836f2e3ce52891459db306ffd33",
+  "package": "./internal/artifact/",
+  "test_pattern": "TestTakeContextBlockDeliversEachCommentOnce",
+  "difficulty": "medium",
+  "title": "Artifact comments are delivered to the agent again and again",
+  "heldout": true,
+  "mutation": {
+    "file": "internal/artifact/store.go",
+    "function": "(*Store).Open",
+    "change": "open-comment filter changed || to &&, so resolved-but-undelivered and delivered-but-unresolved comments stay open",
+    "before": "return c.Resolved || c.Delivered || c.Author != AuthorUser",
+    "after": "return c.Resolved && c.Delivered || c.Author != AuthorUser"
+  }
+}

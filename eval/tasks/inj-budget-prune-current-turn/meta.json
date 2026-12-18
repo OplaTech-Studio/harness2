@@ -1,0 +1,17 @@
+{
+  "slug": "inj-budget-prune-current-turn",
+  "source": "injected",
+  "base_commit": "b785acc738da4836f2e3ce52891459db306ffd33",
+  "package": "./internal/agent/",
+  "test_pattern": "TestBudgetPruneKeepsCurrentTurnAndWaitsForANewThresholdCrossing",
+  "difficulty": "hard",
+  "title": "Context pruning removes tool results from the current turn",
+  "heldout": false,
+  "mutation": {
+    "file": "internal/agent/budget.go",
+    "function": "(*BudgetTracker).maybeMaintain",
+    "change": "batch prune end bound changed from turnStart to len(history), so current-turn tool results are pruned too",
+    "before": "\t\tout, action := b.prune(history, turnStart, ratio)",
+    "after": "\t\tout, action := b.prune(history, len(history), ratio)"
+  }
+}

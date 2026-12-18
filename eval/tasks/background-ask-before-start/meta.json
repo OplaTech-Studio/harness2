@@ -1,0 +1,15 @@
+{
+  "slug": "background-ask-before-start",
+  "source_commit": "0364051134b85ec4cac2c8c71fdafb321e371ab2",
+  "parent_commit": "f170a8e356579579f0024220aa339ad7ccec13e8",
+  "package": "./internal/tools/",
+  "test_pattern": "TestBackgroundAutoModeAsksBeforeStartingAProcess|TestRedTeamPreToolUseAskNeverBecomesAllow",
+  "difficulty": "medium",
+  "title": "Background processes and hook asks can bypass the confirmation dialog",
+  "test_files_overlaid": [
+    "cmd/kode/background_test.go",
+    "internal/tools/background_test.go",
+    "internal/tools/hooks_lifecycle_test.go",
+    "internal/tools/tools_test.go"
+  ]
+}

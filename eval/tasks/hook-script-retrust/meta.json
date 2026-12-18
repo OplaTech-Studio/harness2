@@ -1,0 +1,13 @@
+{
+  "slug": "hook-script-retrust",
+  "source_commit": "29c8fe7c7d6a0b63cc3e6067164ee93bd2bd97bf",
+  "parent_commit": "c52e3e417e5160ef28adbbab0583e2fe0d409197",
+  "package": "./internal/tools/",
+  "test_pattern": "TestRedTeamEditedProjectHookScriptRequiresRetrust",
+  "difficulty": "hard",
+  "title": "Editing a trusted project hook script does not require re-trust",
+  "test_files_overlaid": [
+    "internal/config/hooks_lifecycle_test.go",
+    "internal/tools/hooks_lifecycle_test.go"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "auto-glob-no-match",
+  "source_commit": "a31e75eb8134953d2077f2484e2777e5235b6f91",
+  "parent_commit": "4763ff3ea4a3ad1b86b305d047091dd45f4e3d71",
+  "package": "./internal/agent/",
+  "test_pattern": "TestShellAutoModeAsksForAGlobThatMatchesNothingYet",
+  "difficulty": "easy",
+  "title": "Auto mode silently allows shell commands with unmatched path globs",
+  "test_files_overlaid": [
+    "internal/agent/auto_system_paths_test.go"
+  ]
+}

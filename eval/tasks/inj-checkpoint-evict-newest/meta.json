@@ -1,0 +1,17 @@
+{
+  "slug": "inj-checkpoint-evict-newest",
+  "source": "injected",
+  "base_commit": "b785acc738da4836f2e3ce52891459db306ffd33",
+  "package": "./internal/tools/",
+  "test_pattern": "TestCheckpointSessionSizeCapEvictsOldestTurnsWithWarning",
+  "difficulty": "hard",
+  "title": "Checkpoint size cap evicts the newest turn snapshots instead of the oldest",
+  "heldout": false,
+  "mutation": {
+    "file": "internal/tools/checkpoint.go",
+    "function": "(*CheckpointStore).ensureSessionBudgetLocked",
+    "change": "session-budget eviction iterates turn usages newest-first instead of oldest-first",
+    "before": "\tvar evicted []int\n\tfor _, u := range usages {",
+    "after": "\tvar evicted []int\n\tfor i := len(usages) - 1; i >= 0; i-- {\n\t\tu := usages[i]"
+  }
+}

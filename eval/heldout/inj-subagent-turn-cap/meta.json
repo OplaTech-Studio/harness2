@@ -1,0 +1,17 @@
+{
+  "slug": "inj-subagent-turn-cap",
+  "source": "injected",
+  "base_commit": "b785acc738da4836f2e3ce52891459db306ffd33",
+  "package": "./internal/agent/",
+  "test_pattern": "TestLoopCapsSubagentCallsPerStepAndPerTurn",
+  "difficulty": "medium",
+  "title": "Sub-agent calls exceed the per-turn cap by one",
+  "heldout": true,
+  "mutation": {
+    "file": "internal/agent/loop.go",
+    "function": "(*Loop).executeToolBatch",
+    "change": "per-turn sub-agent budget check changed from <= 0 to < 0, allowing one call past the cap",
+    "before": "|| *subagentsLeft <= 0",
+    "after": "|| *subagentsLeft < 0"
+  }
+}

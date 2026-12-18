@@ -1,0 +1,17 @@
+{
+  "slug": "inj-image-ageout-early",
+  "source": "injected",
+  "base_commit": "b785acc738da4836f2e3ce52891459db306ffd33",
+  "package": "./internal/agent/",
+  "test_pattern": "TestImagesAgeOutOfHistoryAfterTwoUserTurns",
+  "difficulty": "medium",
+  "title": "Attached images disappear from history one turn too early",
+  "heldout": true,
+  "mutation": {
+    "file": "internal/agent/loop.go",
+    "function": "ageOutImages",
+    "change": "keep comparison changed from seen <= keep to seen < keep, dropping images one user turn early",
+    "before": "if seen++; seen <= keep",
+    "after": "if seen++; seen < keep"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "slug": "hook-ask-once-browser",
+  "source_commit": "fd481e500ee362c643a331cfd1e3e517486e925d",
+  "parent_commit": "5d9d1eb2e363b3719dae42c41eb0f35e4679a19b",
+  "package": "./internal/browser/",
+  "test_pattern": "TestBrowserToolsHookAskSharesOneDialogWithDomainPolicy",
+  "difficulty": "hard",
+  "title": "User is asked twice for browser_open/browser_click when hook and domain policy both ask",
+  "test_files_overlaid": [
+    "internal/browser/tools_test.go",
+    "internal/browser/fake_cdp_test.go"
+  ],
+  "heldout": true,
+  "slice_note": "slice of fd481e5: browser family only (fake CDP, no Chrome)"
+}

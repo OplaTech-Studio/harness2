@@ -1,0 +1,13 @@
+{
+  "slug": "global-hook-order",
+  "source_commit": "f170a8e356579579f0024220aa339ad7ccec13e8",
+  "parent_commit": "396945c269c0fcb3ba5be38aa197bc44f96ef062",
+  "package": "./internal/tools/",
+  "test_pattern": "TestRedTeamGlobalPreToolUseHookJudgesProjectRewrittenInput",
+  "difficulty": "medium",
+  "title": "Global PreToolUse hooks judge the original input, not the rewritten one",
+  "test_files_overlaid": [
+    "internal/agent/loop_test.go",
+    "internal/tools/hooks_lifecycle_test.go"
+  ]
+}

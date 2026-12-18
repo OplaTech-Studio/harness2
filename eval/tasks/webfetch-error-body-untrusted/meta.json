@@ -1,0 +1,14 @@
+{
+  "slug": "webfetch-error-body-untrusted",
+  "source_commit": "396945c269c0fcb3ba5be38aa197bc44f96ef062",
+  "parent_commit": "610302fcefdbd121bacb519fcba76eedd9904472",
+  "package": "./internal/tools/",
+  "test_pattern": "TestWebFetchAbuseCasesPromptInjectionTermSafeCredentialsAndBounds",
+  "difficulty": "medium",
+  "title": "web_fetch HTTP error bodies are shown as trusted text",
+  "test_files_overlaid": [
+    "internal/tools/web_fetch_test.go"
+  ],
+  "heldout": false,
+  "slice_note": "slice of 396945c: error-body only; overlaid test file trimmed (bounds test removed, HTMLToMarkdown call restored to parent signature) so it compiles on parent"
+}

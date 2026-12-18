@@ -1,0 +1,14 @@
+{
+  "slug": "mz-reranker-worst-first",
+  "source_commit": "injected",
+  "parent_commit": "2a160e366d6e810bdd0c44e225f1e3a5abeb0a98",
+  "package": "backend/app/services/reranker.py (app.test_reranker)",
+  "test": "cd backend && exec \"$HOME/workspace/harness-eval/.mz-venv/bin/python\" -m app.test_reranker",
+  "difficulty": "medium",
+  "title": "Neural reranker promotes the least relevant results to the top",
+  "test_files_overlaid": [],
+  "heldout": true,
+  "repo": "memory-zone",
+  "mutation": "_normalize_ce_scores inverts the batch min-max component (1.0 - rel), so the highest cross-encoder logit gets the lowest normalized score",
+  "mutated_file": "backend/app/services/reranker.py"
+}

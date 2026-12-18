@@ -1,0 +1,12 @@
+{
+  "slug": "read-waits-for-hook-rewrite",
+  "source_commit": "fc524f2537ec86b24890c49ceb03f188220787da",
+  "parent_commit": "e2771d28df040c5b4eca725d2d66f351f834da9e",
+  "package": "./internal/tools/",
+  "test_pattern": "TestReadFileWaitsForInPlaceHookRewrite",
+  "difficulty": "hard",
+  "title": "File reads race with hook rewrites of the same path",
+  "test_files_overlaid": [
+    "internal/tools/tools_test.go"
+  ]
+}

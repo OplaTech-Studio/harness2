@@ -1,0 +1,17 @@
+{
+  "slug": "inj-skill-arguments-prefix",
+  "source": "injected",
+  "base_commit": "b785acc738da4836f2e3ce52891459db306ffd33",
+  "package": "./internal/slash/",
+  "test_pattern": "TestSkillArgumentsReplacedAsWholeToken",
+  "difficulty": "easy",
+  "title": "Skill argument substitution also rewrites $ARGUMENTS_DIR and similar names",
+  "heldout": false,
+  "mutation": {
+    "file": "internal/slash/skills.go",
+    "function": "skillArgumentsPattern (package var)",
+    "change": "removed the \\b word boundary from the $ARGUMENTS pattern, so longer names starting with $ARGUMENTS are partially substituted",
+    "before": "var skillArgumentsPattern = regexp.MustCompile(`\\$ARGUMENTS\\b`)",
+    "after": "var skillArgumentsPattern = regexp.MustCompile(`\\$ARGUMENTS`)"
+  }
+}

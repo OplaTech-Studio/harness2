@@ -1,0 +1,14 @@
+{
+  "slug": "mz-latest-request-wins",
+  "source_commit": "5b94609b87b3aaf6f4a0b23f96fe2be83b75190a",
+  "parent_commit": "ac3a49810926aeb2e70bc56802dac385d3b3499f",
+  "package": "frontend/src/components/CodeGraphPanel.tsx + frontend/src/lib (latestRequest.check.ts)",
+  "test": "cd frontend && exec node --experimental-strip-types src/lib/latestRequest.check.ts",
+  "difficulty": "medium",
+  "title": "Code graph loads pile up and stale responses overwrite the latest view",
+  "test_files_overlaid": [
+    "frontend/src/lib/latestRequest.check.ts"
+  ],
+  "heldout": true,
+  "repo": "memory-zone"
+}

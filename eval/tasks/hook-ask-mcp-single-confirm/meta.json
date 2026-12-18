@@ -1,0 +1,14 @@
+{
+  "slug": "hook-ask-mcp-single-confirm",
+  "source_commit": "805b83c3d4417389bdc3564adb67b7a2f1d28b77",
+  "parent_commit": "22ae26d0ab7bc558ded3de4136aa2f7dcf72f596",
+  "package": "./internal/mcp/",
+  "test_pattern": "TestMCPToolHookAskUsesGenericConfirmAndProjectHooksFirst",
+  "difficulty": "medium",
+  "title": "Hook ask on an MCP tool opens a second confirmation dialog",
+  "test_files_overlaid": [
+    "internal/mcp/redteam_test.go"
+  ],
+  "heldout": false,
+  "slice_note": "slice of 805b83c: MCP family only"
+}

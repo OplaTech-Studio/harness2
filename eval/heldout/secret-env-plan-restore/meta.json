@@ -1,0 +1,14 @@
+{
+  "slug": "secret-env-plan-restore",
+  "source_commit": "0175fdb49b37b275604e9e27424328dd0be1da91",
+  "parent_commit": "a31e75eb8134953d2077f2484e2777e5235b6f91",
+  "package": "./internal/config/",
+  "test_pattern": "TestPlanSecretEnvMovesWhatChildEnvHides|TestPlanSecretEnvHasNothingToDo|TestTakeSecretsFD|TestRestoredSecretsBehaveLikeExportedOnes|TestRestoreSecretEnvRejectsMalformedPayload",
+  "difficulty": "hard",
+  "title": "Exported API keys sit in kode's exec-time process environment",
+  "test_files_overlaid": [
+    "internal/config/secretenv_test.go"
+  ],
+  "heldout": true,
+  "slice_note": "slice of 0175fdb: config secret-env plan/restore only; compile-fail start (new API)"
+}

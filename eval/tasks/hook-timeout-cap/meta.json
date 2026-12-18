@@ -1,0 +1,14 @@
+{
+  "slug": "hook-timeout-cap",
+  "source_commit": "29c8fe7c7d6a0b63cc3e6067164ee93bd2bd97bf",
+  "parent_commit": "c52e3e417e5160ef28adbbab0583e2fe0d409197",
+  "package": "./internal/config/",
+  "test_pattern": "TestLifecycleHooksConfigParsingAndValidation",
+  "difficulty": "easy",
+  "title": "Hook timeouts above 10 minutes are accepted in config",
+  "test_files_overlaid": [
+    "internal/config/hooks_lifecycle_test.go"
+  ],
+  "heldout": false,
+  "slice_note": "slice of 29c8fe7: config-load timeout cap only (runtime clamp not graded)"
+}

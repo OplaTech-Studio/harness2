@@ -1,0 +1,17 @@
+{
+  "slug": "hook-ask-once-webfetch",
+  "source_commit": "fd481e500ee362c643a331cfd1e3e517486e925d",
+  "parent_commit": "5d9d1eb2e363b3719dae42c41eb0f35e4679a19b",
+  "package": "./internal/tools/",
+  "test_pattern": "TestWebFetchHookAskSharesOneDialogWithDomainPolicy",
+  "difficulty": "medium",
+  "title": "User is asked twice for one web_fetch when both hook and domain policy ask",
+  "test_files_overlaid": [
+    "internal/browser/fake_cdp_test.go",
+    "internal/browser/tools_test.go",
+    "internal/dap/dap_redteam_test.go",
+    "internal/mcp/redteam_test.go",
+    "internal/tools/hooks_lifecycle_test.go",
+    "internal/tools/web_fetch_test.go"
+  ]
+}

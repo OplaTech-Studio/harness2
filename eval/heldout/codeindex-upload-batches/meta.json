@@ -1,0 +1,15 @@
+{
+  "slug": "codeindex-upload-batches",
+  "source_commit": "b785acc738da4836f2e3ce52891459db306ffd33",
+  "parent_commit": "c973df966de75848ac2f6491fb03f551c2b48531",
+  "package": "./internal/codeindex/",
+  "test_pattern": "TestChunkCapSplitsUploadBatches|TestUploadEnsuresTheProjectFirst",
+  "difficulty": "hard",
+  "title": "Code index upload sends oversized batches and fails silently",
+  "test_files_overlaid": [
+    "internal/codeindex/export_test.go",
+    "internal/codeindex/remote_test.go",
+    "internal/slash/memory_test.go",
+    "internal/slash/router_test.go"
+  ]
+}

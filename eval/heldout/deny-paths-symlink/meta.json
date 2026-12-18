@@ -1,0 +1,13 @@
+{
+  "slug": "deny-paths-symlink",
+  "source_commit": "fe6b22253072585cab40220418df069fe9abd92b",
+  "parent_commit": "29c8fe7c7d6a0b63cc3e6067164ee93bd2bd97bf",
+  "package": "./internal/tools/",
+  "test_pattern": "TestRedTeamSymlinkToDeniedPathRefusedByReadFileAndMentions|TestOpenRestoreParentRefusesSymlinkedParents",
+  "difficulty": "hard",
+  "title": "deny_paths can be bypassed through symlinks",
+  "test_files_overlaid": [
+    "internal/tools/checkpoint_restore_internal_test.go",
+    "internal/tools/mentions_test.go"
+  ]
+}

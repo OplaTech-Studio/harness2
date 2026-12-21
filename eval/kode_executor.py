@@ -100,6 +100,39 @@ def _parse_usage(stdout: str) -> dict | None:
     return None
 
 
+EDIT_TOOLS = {"edit_file", "write_file"}
+DENIED_MARKERS = ("not approved", "requires interactive approval", "was denied", "denied by")
+
+
+def stream_metrics(stdout: str) -> dict:
+    """Behavior metrics from kode's --output-format stream-json events.
+
+    tool_calls: tool_use events; first_edit_call: 1-based index of the first
+    edit_file/write_file call (None if the agent never edited); denied: tool
+    results reporting a refused permission; tool_errors: tool results flagged
+    is_error. Notes kode appends to a result just before sending it (such as
+    step budget notes) are not in these events.
+    """
+    m = {"tool_calls": 0, "first_edit_call": None, "denied": 0, "tool_errors": 0}
+    for line in stdout.splitlines():
+        line = line.strip()
+        if not line.startswith("{"):
+            continue
+        try:
+            ev = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if ev.get("type") == "tool_use":
+            m["tool_calls"] += 1
+            if m["first_edit_call"] is None and ev.get("name") in EDIT_TOOLS:
+                m["first_edit_call"] = m["tool_calls"]
+        elif ev.get("type") == "tool_result":
+            content = str(ev.get("content", ""))
+            m["tool_errors"] += bool(ev.get("is_error"))
+            m["denied"] += any(k in content.lower() for k in DENIED_MARKERS)
+    return m
+
+
 def run_task(
     task_dir: Path,
     cfg: ExecutorConfig,
@@ -107,6 +140,8 @@ def run_task(
     heldout: bool = False,
     keep_workdir: bool = False,
     tmp_root: str | None = None,
+    extra_args: list[str] | None = None,
+    output_format: str = "json",
 ) -> dict:
     """Run one eval task end to end: copy, kode headless, grade.
 
@@ -130,7 +165,7 @@ def run_task(
     agent_exit, timed_out, stdout, stderr = None, False, "", ""
     try:
         r = subprocess.run(
-            [cfg.kode_bin, "-p", ticket, "--output-format", "json"],
+            [cfg.kode_bin, *(extra_args or []), "-p", ticket, "--output-format", output_format],
             cwd=work / "repo",
             capture_output=True,
             text=True,
@@ -166,6 +201,7 @@ def run_task(
         "grade_duration_s": round(grade_s, 1),
         "duration_s": round(agent_s + grade_s, 1),
         "usage": usage,
+        "behavior": stream_metrics(stdout) if output_format == "stream-json" else None,
         "stdout_tail": stdout[-2000:],
         "stderr_tail": stderr[-2000:],
         "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"),

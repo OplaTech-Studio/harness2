@@ -4,10 +4,14 @@
 Replies with one harmless read tool call, then a final text message, and
 reports token usage. Tasks graded against it will fail; the point is proving
 the adapter/loop pipeline, not solving tasks. Port via MOCK_PORT (8792).
+
+MOCK_MODE=loop always answers with a read tool call, so kode runs into its
+step cap; it decides from the request alone, so parallel runs do not share
+state. It exercises step caps and the budget notes in paired A/B dry runs.
 """
 import json
 import os
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 step = 0
 
@@ -37,8 +41,9 @@ class H(BaseHTTPRequestHandler):
     def do_POST(self):
         global step
         n = int(self.headers.get("Content-Length", 0))
-        self.rfile.read(n)
+        req = json.loads(self.rfile.read(n) or b"{}")
         step += 1
+        loop_mode = os.environ.get("MOCK_MODE") == "loop"
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream")
         self.end_headers()
@@ -46,9 +51,10 @@ class H(BaseHTTPRequestHandler):
         def send(obj):
             self.wfile.write(("data: " + json.dumps(obj) + "\n\n").encode())
 
-        if step % 2 == 1:
+        if loop_mode or step % 2 == 1:
+            call_id = f"call_{len(req.get('messages', []))}"
             send(chunk({"role": "assistant", "tool_calls": [
-                {"index": 0, "id": f"call_{step}", "type": "function",
+                {"index": 0, "id": call_id, "type": "function",
                  "function": {"name": "read_outline",
                               "arguments": json.dumps({"path": "go.mod"})}}]}))
             send(chunk({}, "tool_calls"))
@@ -66,4 +72,4 @@ class H(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     port = int(os.environ.get("MOCK_PORT", "8792"))
     print(f"mock model on 127.0.0.1:{port}", flush=True)
-    HTTPServer(("127.0.0.1", port), H).serve_forever()
+    ThreadingHTTPServer(("127.0.0.1", port), H).serve_forever()

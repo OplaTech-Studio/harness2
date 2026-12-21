@@ -82,6 +82,29 @@ python3 run.py --agent-cmd 'kode -p {ticket}' --timeout 900 <slug>...
 Runner copies task to temp, runs agent in repo copy, enforces timeout, grades,
 appends JSON line to results.jsonl. Mock test 2026-12-18: 0/2 as expected.
 
+### Paired A/B of two kode builds (ab.py)
+
+```sh
+# Rebuild repo/ for the tasks (checks each fails in its buggy state, warms the Go cache)
+python3 eval/rebuild_tasks.py --src ~/GolandProjects/kode <slug>...
+
+# Dry run against the mock model first (free)
+MOCK_MODE=loop python3 eval/mock_model.py &
+KODE_ENDPOINT=http://127.0.0.1:8792/v1 KODE_MODEL=mock-1 KODE_API_KEY=x \
+  python3 eval/ab.py --arm A= --bin A=bin/kode-before --arm B= --bin B=bin/kode-after \
+  --common "--max-steps 25 --permission-mode auto" --rounds 1 --out runs/dry
+
+# Unit tests
+python3 -m unittest eval.test_ab
+```
+
+Arms differ by kode binary (builds of the commits before and after a harness
+change), by extra flags, or both. Each round queues the two arms of a task
+together in alternating order, real tasks first, so a run cut short by
+`--budget-min` still yields paired data. `<out>/results.jsonl` holds one record
+per job, and `<out>/report.md` is rewritten after every job. Held-out tasks are
+refused. The process this serves is described in PROTOCOL.md.
+
 ## Environment
 
 - Go tasks: Go at `~/workspace/.kode-try/go/bin/go` (go1.27.5),
